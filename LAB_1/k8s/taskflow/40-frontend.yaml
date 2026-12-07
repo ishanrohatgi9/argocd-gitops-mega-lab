@@ -25,7 +25,7 @@ metadata:
     app.kubernetes.io/part-of: taskflow
     app.kubernetes.io/component: frontend
 spec:
-  replicas: 2
+  replicas: 1
   revisionHistoryLimit: 5
   selector:
     matchLabels:
