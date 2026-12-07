@@ -24,7 +24,7 @@ addons:
 
 managedNodeGroups:
   - name: workers
-    instanceType: t3.large
+    instanceType: t3.small
     desiredCapacity: 2
     minSize: 2
     maxSize: 3
