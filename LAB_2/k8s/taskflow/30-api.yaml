@@ -25,7 +25,7 @@ metadata:
     app.kubernetes.io/part-of: taskflow
     app.kubernetes.io/component: backend
 spec:
-  replicas: 3
+  replicas: 2
   revisionHistoryLimit: 5
   strategy:
     type: RollingUpdate
