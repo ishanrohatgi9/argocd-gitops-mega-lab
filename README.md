@@ -1,60 +1,44 @@
-# Argo CD GitOps Mega Lab
+# Argo CD GitOps — TaskFlow on Amazon EKS
 
-**By Rahul Chaubey**
+**By Ishan Rohatgi** · [Portfolio](https://ishanrohatgi9.github.io/) · [LinkedIn](https://www.linkedin.com/in/ishanrohatgi9)
 
-One application. One repository. A setup lab and seven labs that take you from your first Argo CD deployment to rebuilding a whole cluster from Git.
+A hands-on GitOps project deploying **TaskFlow**, a three-tier application (nginx frontend, FastAPI backend, Postgres), on Amazon EKS with Argo CD. Production changes are made through Git: Argo CD continuously reconciles the cluster with the desired state in this repository.
 
-**The application: TaskFlow**
-A small production-style three-tier app: an nginx frontend, a FastAPI backend, and Postgres. It uses health probes, resource limits, rolling updates, and a persistent volume.
+## What I built and completed
 
-## The labs
+### Lab 0 — EKS cluster setup
+- Provisioned an Amazon EKS cluster with `eksctl` (smaller node sizing for cost control)
+- Configured gp3 storage class for persistent workloads
 
-| Lab | Title | What you learn |
-|---|---|---|
-| 0 | [Prerequisites and EKS Cluster Setup](LAB_0/) | Tools, AWS account, fork, EKS cluster, storage. Finish this before class |
-| 1 | [GitOps Foundations](LAB_1/) | CI builds your images, Argo CD install, first Application, change production through Git |
-| 2 | [Self-Healing Cluster](LAB_2/) | Drift, self-heal, automated sync, prune, full lifecycle |
-| 3 | [One-Command Cluster Bootstrap](LAB_3/) | App-of-Apps, sync waves, bootstrap from one root application |
-| 4 | Production Sync Controls | Advanced sync options, HPA vs Argo CD with ignoreDifferences, sync windows |
-| 5 | Secrets the GitOps Way | The base64 trap, Sealed Secrets, secret rotation |
-| 6 | Multi-Cluster with ApplicationSet | Cluster registration, List generator, global rollout |
-| 7 | Capstone: Break, Recover, Rebuild | Full GitOps factory, deliberate failures, disaster recovery |
+### Lab 1 — GitOps foundations
+- Built and published my own TaskFlow container images through CI
+- Installed Argo CD and created the first Application
+- Changed production through Git: scaled the API to 3 replicas and updated the banner message via manifests
 
-Every lab has its own folder with its own runbook (README.md) and Kubernetes files. Each folder starts exactly where the previous lab ended, so you can open and follow any lab on its own. Start with LAB_0.
-
-## Diagrams
-
-Every lab has an architecture diagram in the `diagrams` folder. The PNG is for viewing. The `.excalidraw` file opens and edits at https://excalidraw.com (menu, then **Open**).
-
-| Lab | View | Edit |
-|---|---|---|
-| 0 | [lab-0-architecture.png](diagrams/lab-0-architecture.png) | [lab-0-architecture.excalidraw](diagrams/lab-0-architecture.excalidraw) |
-| 1 | [lab-1-architecture.png](diagrams/lab-1-architecture.png) | [lab-1-architecture.excalidraw](diagrams/lab-1-architecture.excalidraw) |
-| 2 | [lab-2-architecture.png](diagrams/lab-2-architecture.png) | [lab-2-architecture.excalidraw](diagrams/lab-2-architecture.excalidraw) |
-| 3 | [lab-3-architecture.png](diagrams/lab-3-architecture.png) | [lab-3-architecture.excalidraw](diagrams/lab-3-architecture.excalidraw) |
+### Lab 2 — Self-healing cluster
+- Managed the TaskFlow Application itself as code
+- Enabled **automated sync** so Git changes roll out without manual intervention
+- Enabled **self-heal** so manual drift in the cluster is automatically reverted to the Git state
+- Released version 1.2.0 through a Git commit
 
 ## Repository layout
 
 ```text
-LAB_0/               Prerequisites, tools and EKS cluster (cluster/ has the eksctl config)
-LAB_1/               GitOps Foundations: runbook, k8s/ manifests, argocd/ Application
-LAB_2/               Self-Healing Cluster: runbook, k8s/, argocd/, extras/, solutions/
-LAB_3/               One-Command Bootstrap: runbook, bootstrap/, apps/, platform/, workloads/
-LAB_4/ ... LAB_7/    Added as the course goes on
-diagrams/            Architecture diagram for every lab (PNG and editable Excalidraw)
-app/                 TaskFlow source code (api, frontend) and Dockerfiles
-.github/workflows/   Image build pipeline
+LAB_0/       EKS cluster setup (eksctl config, storage class)
+LAB_1/       GitOps foundations: Kubernetes manifests, Argo CD Application
+LAB_2/       Self-healing cluster: automated sync, self-heal, prune
+app/         TaskFlow source (frontend, API) and Dockerfiles
+.github/     Image build pipeline
+diagrams/    Architecture diagrams (Excalidraw)
 ```
 
-## Cost note
+## Skills demonstrated
 
-The labs run on AWS EKS in the Mumbai region (ap-south-1): one control plane, 2 t3.large nodes, and one load balancer. Delete the cluster between sessions. Each runbook shows you how at the end.
+Argo CD · GitOps · Kubernetes · Amazon EKS · Docker · CI/CD · GitHub Actions · kubectl · YAML
 
-## Keep learning with me
+## Status
 
-| Where | Link |
-|---|---|
-| YouTube - Build Automate Architect | https://www.youtube.com/@BuildAutomateArchitect |
-| System Design playlist | https://www.youtube.com/playlist?list=PLeAHTLMwFYQ0 |
-| Telegram channel | https://t.me/BuildAutomateArchitect |
-| Website | https://rahulchaubeyconsulting.com/ |
+Labs 0–2 completed. Next: App-of-Apps cluster bootstrap.
+
+---
+*Based on the Argo CD GitOps Mega Lab curriculum by Rahul Chaubey; implementation, cluster, images and commits are mine.*
